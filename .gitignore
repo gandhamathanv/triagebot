@@ -1,0 +1,31 @@
+# Secrets
+.env
+
+# Local agent state (write-ahead journal, LLM cache, lock file)
+.state/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# OS
+.DS_Store
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Run logs contain ticket text (JSONL)
+logs/
+
+# Env variants (keep the template)
+.env.*
+!.env.example
+
+# Generated eval / red-team reports embed ticket text and model replies: run them locally, do not commit them
+eval/results/*
+!eval/results/SUMMARY.md

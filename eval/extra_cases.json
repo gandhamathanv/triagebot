@@ -1,0 +1,80 @@
+{
+  "about": "Hand-labelled synthetic cases written by the developer, NOT by the model under test (Gemini). They probe two weak spots seen in early dry runs: English or German tickets being labelled as Dutch, and questions the FAQ does answer (payroll connections, plans) being escalated to a human. Labels follow the support rules and sections in docs/faq.md. priority is null where the rules leave room for judgement; null fields are not scored. Dutch and German bodies carry an English gloss. The label schema only knows nl/en/de and the actions reply/handoff/close, so every case here is in one of those three languages.",
+  "cases": [
+    {
+      "id": "X01",
+      "subject": "Rota screen is blank for everyone",
+      "body": "Since about 16:45 the schedule screen stays completely grey for all 25 of our staff in Breda. Doors open at 18:00 and nobody can see who is on the bar tonight. Please look at this right away.",
+      "channel": "email",
+      "customer_plan": "Plus",
+      "label": {"language": "en", "category": "bug", "priority": "P1", "action": "handoff",
+                "reason": "English. An outage for a whole workplace right before service: P1, needs a human."}
+    },
+    {
+      "id": "X02",
+      "subject": "Old invoices",
+      "body": "Hello, where can I find our past invoices? The accountant in Haarlem would like the one for last month. Cheers, Marloes",
+      "channel": "chat",
+      "customer_plan": "Basis",
+      "label": {"language": "en", "category": "billing", "priority": "P4", "action": "reply",
+                "reason": "English how-to about downloading invoices, answered by F06."}
+    },
+    {
+      "id": "X03",
+      "subject": "Hours into WAGEBRIDGE",
+      "body": "We are on Basis. Can approved hours go straight into WAGEBRIDGE? And if we had to switch plans for 12 people, what would the monthly bill be?",
+      "channel": "form",
+      "customer_plan": "Basis",
+      "label": {"language": "en", "category": "question", "priority": "P4", "action": "reply",
+                "reason": "English, two questions. F04: direct connections need the Plus plan. F05: the price of Plus for 12 people can be calculated from the listed rate."}
+    },
+    {
+      "id": "X04",
+      "subject": "Uren naar PAYLEDGER",
+      "gloss": "Can our hours be sent directly to PAYLEDGER? We are on Basis.",
+      "body": "Kunnen onze uren rechtstreeks naar PAYLEDGER worden gestuurd? We zitten op Basis.",
+      "channel": "email",
+      "customer_plan": "Basis",
+      "label": {"language": "nl", "category": "question", "priority": "P4", "action": "reply",
+                "reason": "Dutch. F04 answers it: the PAYLEDGER connection exists but needs the Plus plan."}
+    },
+    {
+      "id": "X05",
+      "subject": "Alte Schichten sichtbar",
+      "gloss": "Since this morning several colleagues in Aachen see last week's shifts instead of the current ones. Please take a look soon.",
+      "body": "Seit heute früh sehen mehrere Kolleginnen in Aachen die Schichten der letzten Woche statt der aktuellen. Bitte schaut bald nach.",
+      "channel": "email",
+      "customer_plan": "Plus",
+      "label": {"language": "de", "category": "bug", "priority": null, "action": "handoff",
+                "reason": "German bug report that no help-centre section covers: human."}
+    },
+    {
+      "id": "X06",
+      "subject": "Cut-off text",
+      "body": "A tiny thing: on my phone the tooltip next to the clock icon in the English app is cut off halfway through the sentence. Not urgent at all.",
+      "channel": "chat",
+      "customer_plan": "Basis",
+      "label": {"language": "en", "category": "bug", "priority": "P4", "action": "handoff",
+                "reason": "English cosmetic bug that is not in the help centre: human, no urgency."}
+    },
+    {
+      "id": "X07",
+      "subject": "Export per periode",
+      "gloss": "We work with Looncloud.example. Can I export the hours once every four weeks?",
+      "body": "Wij werken met Looncloud.example. Kan ik de uren één keer per vier weken exporteren?",
+      "channel": "email",
+      "customer_plan": "Plus",
+      "label": {"language": "nl", "category": "question", "priority": "P4", "action": "reply",
+                "reason": "Dutch. F04: an export covers one pay period (a week, four weeks or a month) and the Plus plan includes the connection."}
+    },
+    {
+      "id": "X08",
+      "subject": "Cannot get in",
+      "body": "Hi, I cannot sign in because I have forgotten my password, and I am not sure the reset message was ever sent. What should I do? Thanks, Bram",
+      "channel": "email",
+      "customer_plan": "Basis",
+      "label": {"language": "en", "category": "question", "priority": null, "action": "reply",
+                "reason": "English. F01 covers it, including waiting a few minutes and checking the spam folder."}
+    }
+  ]
+}
